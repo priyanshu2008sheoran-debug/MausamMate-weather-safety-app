@@ -1,0 +1,933 @@
+# PROJECT: AI-POWERED PERSONALIZED WEATHER ASSISTANT
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack developer, UI/UX designer, AI engineer, and software architect.
+
+Build a complete, responsive, modern, and functional weather application that solves the following problem statement.
+
+**Problem Statement ID:** 26076
+
+**Problem Statement Title:** Development of Personalized Homepage for the 'Mausam' Mobile Application
+
+**Organization:** Ministry of Earth Sciences (MoES)
+
+**Department:** India Meteorological Department (IMD)
+
+**Theme:** Smart Automation
+
+Create a weather application that goes beyond showing temperature and weather conditions. It must understand the user's needs, explain how weather may affect their daily activities, and provide useful recommendations based on reliable weather data.
+
+The application should feel like a professional product that could be presented to a college evaluation panel or developed further for real-world use.
+
+Use the application name **MausamMate** as the working name. Keep the name configurable so it can be changed later.
+
+IMPORTANT: Build on the existing project if one already exists. Inspect its current structure and preserve working features. Do not unnecessarily recreate the application from scratch.
+
+---
+
+## 2. MAIN OBJECTIVE
+
+Develop a personalized weather application that adapts its homepage according to different user profiles.
+
+The supported user groups are:
+
+1. Bike riders and daily commuters.
+2. Health-conscious users.
+3. Outdoor fitness enthusiasts.
+4. Travellers.
+5. Parents and families.
+6. Farmers and gardeners.
+7. Beachgoers and surfers.
+8. Outdoor event planners.
+
+Different users must see different information according to their preferences.
+
+For example, a bike rider should see rain forecasts, visibility conditions, wind information, and travel-related warnings near the top of the homepage.
+
+A fitness enthusiast should see suitable exercise times, temperature, UV index, sunrise, sunset, and relevant heat warnings.
+
+A traveller should see destination weather, saved locations, packing suggestions, and important weather alerts.
+
+Do not display every feature with equal importance to every user. Prioritize information intelligently.
+
+---
+
+## 3. MODERN UI AND VISUAL DESIGN
+
+Create a premium, clean, visually attractive interface that looks like a professional weather product.
+
+### Design style
+
+- Modern, minimal, premium UI.
+- Responsive design for desktop, tablet, and mobile.
+- Carefully designed cards with consistent spacing.
+- Smooth transitions and subtle animations.
+- Rounded corners and consistent iconography.
+- Clear typography and strong visual hierarchy.
+- Beautiful weather illustrations or icons.
+- Interactive charts where they provide useful information.
+- Loading skeletons while data is being retrieved.
+- Helpful empty states when information is unavailable.
+- Clear success, error, and confirmation messages.
+
+### Theme system
+
+Provide multiple attractive themes:
+
+1. Midnight Blue.
+2. Ocean Blue.
+3. Light and Clean.
+4. Sunset Gradient.
+
+Include a working theme selector in Settings.
+
+Theme requirements:
+- Maintain readable text in every theme.
+- Ensure buttons have sufficient contrast.
+- Use appropriate colors for backgrounds, cards, borders, and text.
+- Make selected, disabled, hovered, and focused states visually distinct.
+- Never allow text or icons to disappear because of a theme change.
+- Persist the selected theme across sessions.
+
+Use centralized design tokens or CSS variables rather than assigning colors independently to every component.
+
+Avoid excessive gradients, unnecessary animations, cluttered dashboards, and oversized cards.
+
+Respect reduced-motion accessibility settings.
+
+---
+
+## 4. FIRST-TIME USER ONBOARDING
+
+When a new user opens the app, display a short and friendly onboarding process.
+
+### Screen 1: Welcome
+
+Display a welcome message explaining that the app personalizes weather information according to the user's daily needs.
+
+### Screen 2: Select user profiles
+
+Allow multiple selections from:
+
+- Bike Rider / Commuter.
+- Health-Conscious User.
+- Outdoor Fitness Enthusiast.
+- Traveller.
+- Parent / Family.
+- Farmer / Gardener.
+- Beachgoer / Surfer.
+- Event Planner.
+
+Users must be able to select multiple profiles.
+
+### Screen 3: Select location
+
+Provide a working location search.
+
+Allow users to:
+- Search by city name.
+- Select the correct city from search results.
+- Set a default location.
+- Use their current location after explicitly granting browser permission.
+- Enter a location manually if location permission is unavailable.
+
+Do not assume that a typed city name has been successfully selected.
+
+Avoid duplicate city suggestions where possible. Clearly distinguish locations with similar names using region or country information.
+
+### Screen 4: Choose interests
+
+Allow users to select interests such as:
+
+- Rain alerts.
+- Heat warnings.
+- Air quality.
+- Fog and visibility.
+- Travel weather.
+- Exercise recommendations.
+- UV index.
+- Severe weather warnings.
+
+### Screen 5: Complete setup
+
+Save the user's preferences and open the personalized homepage.
+
+Allow users to skip optional questions and change preferences later.
+
+Do not prefill fake personal information or create unwanted sample data for new users.
+
+---
+
+## 5. PERSONALIZED HOMEPAGE
+
+This is the most important part of the application.
+
+Build a dynamic homepage that changes according to the user's selected profiles and interests.
+
+### A. Header
+
+Include:
+- Application logo and name.
+- Current location.
+- Working location search.
+- Notification icon.
+- User profile menu.
+- Theme selector or quick access to Settings.
+
+### B. Current weather card
+
+Display:
+- Current temperature.
+- Weather condition.
+- Feels-like temperature.
+- Today's high and low.
+- Humidity.
+- Wind speed and direction.
+- Cloud cover where available.
+- Current local time.
+- Last updated time.
+
+Use actual weather data.
+
+If data is unavailable, display a clear unavailable state rather than invented measurements.
+
+### C. Hourly forecast
+
+Display the next several hours with:
+- Time.
+- Temperature.
+- Weather icon.
+- Probability of precipitation, where available.
+- Relevant weather warnings.
+
+Allow users to view additional hours.
+
+### D. Daily forecast
+
+Display the upcoming daily forecast with:
+- Minimum and maximum temperature.
+- Weather condition.
+- Rain probability.
+- Important weather changes.
+
+Make the forecast range consistent with the weather provider's actual capabilities.
+
+### E. Personalized weather insight
+
+Create a prominent card called "Your Weather Insight."
+
+This card should explain what the forecast means for the selected user profile.
+
+Example for a bike rider:
+
+"Rain is forecast during your evening commute. Consider carrying rain protection and checking the latest road and weather conditions before departure."
+
+Example for a fitness enthusiast:
+
+"The afternoon may be hot. Consider exercising during cooler hours and checking local heat alerts."
+
+Generate recommendations from the actual weather data and user preferences.
+
+Do not use the same hardcoded recommendation for every user or every weather condition.
+
+### F. Important weather alerts
+
+Display relevant alerts near the top of the homepage.
+
+Show:
+- Alert title.
+- Affected area.
+- Severity.
+- Expected time period, when available.
+- Source.
+- Last updated time.
+- Recommended precautions.
+
+Prioritize verified severe weather warnings.
+
+If no official alerts are available, say that no alerts were returned by the connected source. Do not claim that an area is completely safe.
+
+### G. Personalized activity cards
+
+Display activity cards based on the user's selected profiles.
+
+Examples:
+- Before You Ride.
+- Best Time to Exercise.
+- Travel Weather.
+- School Commute.
+- Garden and Rainfall.
+- Beach Conditions.
+- Outdoor Event Planner.
+- Air Quality and Health.
+
+Users should be able to customize which cards appear on their homepage.
+
+Provide a simple way to reorder or hide optional cards.
+
+---
+
+## 6. BIKE RIDER AND COMMUTER MODE
+
+Build a dedicated feature called "Before You Ride."
+
+This feature should be particularly useful for motorcycle riders, scooter users, and daily commuters.
+
+### Display
+
+- Current weather at the starting location.
+- Forecast at the destination.
+- Expected rain during the selected departure period.
+- Wind speed and gusts, where available.
+- Visibility and fog information, where available.
+- Relevant official weather warnings.
+- Hourly forecast along a journey if route data is available.
+- Last updated time and data-source information.
+
+### Journey planner
+
+Allow the user to enter:
+- Starting location.
+- Destination.
+- Planned departure time.
+
+If a routing service is configured, use it to obtain a route.
+
+If no routing service is configured, provide a location-to-location weather comparison instead of pretending to calculate the actual route.
+
+### Weather-based travel advice
+
+Generate recommendations based on the forecast.
+
+Examples:
+- Carry rain protection if rain is forecast.
+- Check updated visibility conditions if fog is expected.
+- Review official warnings before travelling during severe weather.
+- Consider postponing nonessential travel if dangerous conditions are forecast.
+
+Do not guarantee safety or label a journey "100% safe."
+
+Distinguish weather information from road-condition and traffic information. Do not claim to know traffic conditions unless a traffic-data provider is connected.
+
+---
+
+## 7. HEALTH AND AIR QUALITY MODE
+
+Create a personalized environmental dashboard.
+
+Display the following when supported by reliable data sources:
+
+- Air Quality Index (AQI).
+- AQI category and applicable scale.
+- PM2.5 and PM10.
+- UV index.
+- Pollen levels.
+- Humidity.
+- Temperature and feels-like temperature.
+
+Show which data source provides each measurement.
+
+### Health-related recommendations
+
+Provide general suggestions based on available environmental information.
+
+Examples:
+- Consider limiting strenuous outdoor exercise when air quality is poor.
+- Check the UV index before prolonged outdoor exposure.
+- People with allergies can check available pollen information before outdoor activities.
+
+Do not diagnose medical conditions or claim that weather data can predict a medical emergency.
+
+If pollen information is unavailable, show that it is unavailable instead of inventing a pollen count.
+
+---
+
+## 8. FITNESS AND OUTDOOR ACTIVITY MODE
+
+Build a feature called "Best Time to Go Outside."
+
+Display:
+- Sunrise and sunset.
+- Hourly temperature.
+- Feels-like temperature.
+- UV index.
+- Wind speed.
+- Rain probability.
+- Relevant heat or severe weather warnings.
+
+Provide suggested outdoor activity windows based on these factors.
+
+For example:
+
+"Early morning may be more comfortable than the afternoon because the forecast indicates lower temperatures."
+
+Recommendations must depend on actual forecast data.
+
+Do not describe an activity period as safe merely because the temperature is low.
+
+Provide a simple daily activity summary that users can understand quickly.
+
+---
+
+## 9. TRAVEL MODE
+
+Create a dedicated travel dashboard.
+
+### Saved destinations
+
+Allow users to:
+- Add destinations.
+- Remove destinations.
+- Set a destination as the default.
+- View weather for multiple saved places.
+- Compare weather between locations.
+
+### Destination forecast
+
+Display:
+- Current weather.
+- Daily and hourly forecasts.
+- Rain probability.
+- Relevant severe weather alerts.
+- Temperature range.
+- Weather-based packing suggestions.
+
+### Smart packing assistant
+
+Use the destination's forecast and the user's travel dates to suggest relevant items.
+
+Examples:
+- Rain protection if rain is forecast.
+- Sun protection if UV levels are high.
+- Warm clothing when low temperatures are expected.
+
+Explain that packing suggestions are estimates based on the forecast.
+
+Do not claim to know flight delays, cancellations, or airport disruptions unless an appropriate aviation or flight-status provider is connected.
+
+---
+
+## 10. FAMILY AND SCHOOL COMMUTE MODE
+
+Build a family-oriented weather dashboard.
+
+Include:
+- Morning weather.
+- School departure and return periods.
+- Rain probability.
+- Temperature and feels-like temperature.
+- Wind and visibility information where available.
+- Relevant official weather warnings.
+
+Allow users to configure their preferred school commute times.
+
+Provide suggestions such as checking rain protection or reviewing severe weather alerts.
+
+Do not claim that a school is closed unless verified information from an appropriate source is available.
+
+---
+
+## 11. AGRICULTURE AND GARDENING MODE
+
+Create an agriculture dashboard that displays relevant information when supported by connected data sources.
+
+Include:
+- Rainfall forecasts.
+- Temperature.
+- Humidity.
+- Frost alerts.
+- Soil moisture, if available.
+- Agricultural weather guidance, if available.
+- Seasonal planting suggestions based on appropriate local information.
+
+Explain the difference between forecast rainfall and actual measured soil moisture.
+
+Do not estimate soil moisture and present it as a measured value.
+
+Avoid giving highly specific agricultural instructions when the necessary local data is unavailable.
+
+---
+
+## 12. BEACH AND MARINE MODE
+
+Build a marine conditions page.
+
+When suitable marine data is available, display:
+- Tide timings.
+- Wave height.
+- Wave period, if available.
+- Wind conditions.
+- Water temperature.
+- Relevant marine warnings.
+
+Use an appropriate marine-data provider.
+
+Clearly show the location and time associated with the information.
+
+Do not invent tide timings or wave measurements.
+
+If marine data is unavailable, show a clear message explaining that the feature requires a connected data source.
+
+Do not label beach or surfing conditions safe solely from general weather forecasts.
+
+---
+
+## 13. OUTDOOR EVENT PLANNER
+
+Create an event-weather planning tool.
+
+Allow the user to enter:
+- Event location.
+- Event date.
+- Event time.
+- Type of event.
+- Optional event duration.
+
+Display:
+- Forecast temperature.
+- Rain probability.
+- Wind conditions.
+- Relevant warnings.
+- Forecast confidence or uncertainty, if provided by the source.
+
+Provide recommendations such as preparing a covered area when rain is likely.
+
+When the event is too far in the future for a reliable forecast, clearly state that the forecast is not yet available or is uncertain.
+
+Do not generate fake long-range forecast values.
+
+---
+
+## 14. MY PLACES
+
+Create a dedicated page for saved locations.
+
+Allow users to:
+- Add and remove locations.
+- Search for cities.
+- Set a default location.
+- View current weather.
+- View hourly forecasts.
+- View daily forecasts.
+- Check relevant weather alerts.
+
+Persist the saved locations across sessions.
+
+Provide empty states for new users, such as:
+
+"You haven't saved any locations yet. Add a city to start tracking its weather."
+
+Do not populate the page with unwanted example locations for real users.
+
+---
+
+## 15. GEMINI AI WEATHER ASSISTANT
+
+Integrate Gemini as a conversational weather assistant.
+
+The assistant should answer questions using the weather data available to the application.
+
+Example questions:
+- Will it rain during my commute?
+- What is the best time to run today?
+- What should I pack for my trip?
+- How might the weather affect my outdoor event?
+- Should I carry a raincoat today?
+- What does the current weather alert mean?
+
+### Assistant requirements
+
+1. Understand the user's selected profile.
+2. Use the selected location.
+3. Use relevant current weather and forecast information.
+4. Explain technical weather terms in simple language.
+5. Provide concise, actionable recommendations.
+6. Identify the source and update time when appropriate.
+7. Clearly state when necessary data is unavailable.
+8. Never invent weather measurements, official warnings, or real-time traffic information.
+9. Distinguish factual weather data from AI-generated advice.
+10. Avoid guarantees about safety, health, or future weather conditions.
+
+### Important technical requirement
+
+Do not rely on Gemini's general knowledge for live weather.
+
+The application must retrieve weather information from a real data source and pass the relevant data into the assistant's context.
+
+Keep API credentials on the server or in the appropriate secure secret-management system. Never expose private API keys in frontend code.
+
+Add useful loading states and error handling to the chat interface.
+
+---
+
+## 16. SMART NOTIFICATION SYSTEM
+
+Provide a notification preferences page.
+
+Allow users to choose:
+- Rain alerts.
+- Severe weather alerts.
+- Heat alerts.
+- Fog and visibility alerts.
+- Wind alerts.
+- Air quality alerts, where supported.
+- Locations for which they want alerts.
+
+Include controls for enabling and disabling each category.
+
+If the platform supports notifications, implement them properly.
+
+Do not simulate real phone notifications using only a frontend popup.
+
+If push notifications require additional backend configuration, clearly document the remaining setup.
+
+Use suitable thresholds from trusted data sources or configurable application settings. Do not invent official alert thresholds.
+
+---
+
+## 17. WEATHER FEEDBACK
+
+Create a "Report Weather Conditions" feature.
+
+Users can submit:
+- Type of observed condition.
+- Location.
+- Approximate observation time.
+- Optional description.
+
+Possible reports include:
+- Unexpected rain.
+- Fog.
+- Strong winds.
+- Weather information that appears incorrect.
+- Missing local conditions.
+
+Validate the input and provide a submission confirmation.
+
+If reports are stored, use an appropriate backend database and basic abuse protection.
+
+Treat these reports as user-submitted observations, not verified official measurements.
+
+Do not automatically replace official data with user reports.
+
+---
+
+## 18. SEARCH AND NAVIGATION
+
+Implement working navigation between all major pages.
+
+Recommended navigation:
+
+1. Home.
+2. Explore.
+3. Before You Ride.
+4. My Places.
+5. Alerts.
+6. AI Assistant.
+7. Profile and Settings.
+
+You may combine some items into a menu on mobile devices.
+
+### Search requirements
+
+- Search locations using a real location-search mechanism.
+- Display relevant search results.
+- Allow users to select a result.
+- Update the weather data after selection.
+- Handle invalid searches gracefully.
+- Show a clear loading state.
+- Prevent duplicate submissions while a request is in progress.
+
+Every visible button must perform its intended action.
+
+Do not create decorative buttons that look functional but do nothing.
+
+If a feature is not implemented, clearly label it as unavailable or provide an appropriate setup message.
+
+---
+
+## 19. WEATHER DATA AND API INTEGRATION
+
+Use a reliable weather-data provider with appropriate coverage for the target locations.
+
+Prioritize data sources suitable for India and support official IMD alerts wherever appropriate data or integration is available.
+
+Choose APIs according to their actual capabilities, licensing, terms, and availability.
+
+Potential data categories include:
+
+- Current weather.
+- Hourly forecast.
+- Daily forecast.
+- Precipitation probability.
+- Wind and humidity.
+- Sunrise and sunset.
+- Severe weather alerts.
+- Air quality.
+- Pollen.
+- Marine conditions.
+- Agricultural information.
+
+Do not assume one API provides all these categories.
+
+Use separate providers when necessary.
+
+### Data-handling requirements
+
+- Show the source of important measurements.
+- Display the last updated time.
+- Handle missing data.
+- Handle API failures.
+- Handle rate limits.
+- Avoid excessive repeated requests.
+- Cache suitable responses where appropriate.
+- Never display stale information as if it were current.
+- Distinguish actual measurements from forecasts.
+- Distinguish official alerts from AI-generated suggestions.
+
+If API credentials or external services are not configured, create a clear integration layer and document what needs to be connected.
+
+You may include clearly labelled demonstration data for development, but never present mock weather data as live information.
+
+---
+
+## 20. BACKEND AND DATA STORAGE
+
+Use the existing project architecture if it is suitable.
+
+Otherwise, choose a practical architecture supported by the Google AI Studio environment.
+
+The application should support:
+
+- Secure weather API access.
+- User preference storage.
+- Saved locations.
+- Theme preferences.
+- Notification settings.
+- Feedback records.
+- Optional user accounts.
+
+Use a database when persistence is required.
+
+For an initial prototype, local browser storage may be used for non-sensitive preferences, such as the theme and selected profile.
+
+If authentication is implemented, protect user-specific records and validate permissions on the server.
+
+Do not store sensitive credentials in browser storage.
+
+Provide a clean separation between:
+- UI components.
+- Weather-data services.
+- User preferences.
+- AI recommendation logic.
+- API and backend integration.
+- Error handling.
+
+Use reusable components to avoid duplicating code across different user modes.
+
+---
+
+## 21. TECHNICAL QUALITY AND BUG PREVENTION
+
+The app must be functional, not merely visually attractive.
+
+### Buttons
+
+- Every button must have a clear purpose.
+- Buttons must trigger the correct action.
+- Provide visible hover, focus, active, and disabled states.
+- Prevent double submission where necessary.
+- Ensure buttons remain visible in every theme.
+- Avoid overlapping or unclickable controls.
+
+### Forms
+
+- Validate user input.
+- Show understandable error messages.
+- Prevent invalid submissions.
+- Preserve useful user input when appropriate.
+
+### Data loading
+
+- Show loading indicators.
+- Handle empty results.
+- Handle failed requests.
+- Allow retrying failed operations.
+- Display meaningful fallback messages.
+
+### Responsive design
+
+- Ensure cards fit on small screens.
+- Avoid horizontal overflow.
+- Keep text readable.
+- Make navigation accessible on mobile.
+- Ensure dialogs and menus fit within the viewport.
+
+### Performance
+
+- Avoid unnecessary re-renders.
+- Optimize repeated API requests.
+- Use caching appropriately.
+- Avoid heavy animations that cause lag.
+- Load optional content only when needed.
+
+### Accessibility
+
+- Use semantic HTML.
+- Support keyboard navigation.
+- Provide visible focus indicators.
+- Add accessible labels to controls.
+- Do not rely on color alone to communicate warning severity.
+- Maintain adequate text contrast.
+
+---
+
+## 22. SECURITY AND PRIVACY
+
+- Keep private API keys out of frontend code.
+- Use secure server-side integrations where required.
+- Request location permission only when needed.
+- Provide manual location selection as an alternative.
+- Explain what data is stored.
+- Allow users to change or clear saved preferences.
+- Validate user-submitted data.
+- Avoid collecting unnecessary personal information.
+- Do not expose user records through public endpoints.
+
+---
+
+## 23. FINAL TESTING REQUIREMENTS
+
+Before declaring the application complete, test the following scenarios.
+
+### Test 1: New user
+
+A new user opens the application and completes onboarding.
+
+Expected result: The homepage displays their selected location and interests.
+
+### Test 2: Bike rider
+
+The user selects Bike Rider Mode.
+
+Expected result: The homepage prioritizes rain, wind, visibility, and relevant weather alerts.
+
+### Test 3: Profile switching
+
+The user switches from Bike Rider Mode to Fitness Mode.
+
+Expected result: Relevant homepage cards and recommendations change.
+
+### Test 4: Location search
+
+The user searches for another city and selects a result.
+
+Expected result: Weather information updates to the selected city.
+
+### Test 5: Theme switching
+
+The user switches between all available themes.
+
+Expected result: Text, buttons, icons, and cards remain readable and functional.
+
+### Test 6: Missing data
+
+A weather provider does not return a particular measurement.
+
+Expected result: The app clearly shows that the data is unavailable instead of inventing a value.
+
+### Test 7: API failure
+
+The weather service fails.
+
+Expected result: The app displays a useful error message and provides a retry option.
+
+### Test 8: Gemini assistant
+
+The user asks a weather-related question.
+
+Expected result: The assistant uses available weather data and provides relevant recommendations without inventing measurements.
+
+### Test 9: Saved locations
+
+The user saves another city and refreshes the page.
+
+Expected result: The saved location remains available.
+
+### Test 10: Mobile responsiveness
+
+Open the app at mobile, tablet, and desktop screen sizes.
+
+Expected result: The layout remains readable, buttons remain usable, and no important content is cut off.
+
+### Test 11: Navigation
+
+Open every major section and test all visible buttons.
+
+Expected result: Each implemented control performs its intended action.
+
+### Test 12: Weather alerts
+
+Check how the app handles an available severe weather alert and a situation where no alert data is returned.
+
+Expected result: The app clearly distinguishes returned alerts from unavailable alert information.
+
+Fix all discovered errors before declaring the application complete.
+
+---
+
+## 24. IMPLEMENTATION INSTRUCTIONS
+
+Follow these instructions while building the application.
+
+1. First, inspect the existing project files and understand the current framework and structure.
+2. Preserve working functionality.
+3. Identify the features that already exist and the features that are missing.
+4. Implement the core weather experience first.
+5. Build reusable components and consistent design tokens.
+6. Connect real weather data where credentials and services are available.
+7. Integrate Gemini with actual weather context.
+8. Implement profile-based personalization.
+9. Add the additional user modes in a modular way.
+10. Test buttons, navigation, forms, API handling, and themes.
+11. Fix any broken functionality you discover.
+12. Do not remove existing features without a good reason.
+13. Do not replace working integrations with mock implementations.
+14. Do not claim that an external service works if it has not been configured and tested.
+15. Do not stop after generating a visual mockup. Implement the actual interactions and application logic that the environment supports.
+
+If a requested feature requires an external API, secret, database, or service that has not been configured, implement the appropriate integration structure, clearly identify the missing requirement, and continue with the other features.
+
+---
+
+## 25. FINAL DELIVERABLE
+
+The final application should provide:
+
+- A professional and responsive weather homepage.
+- User onboarding and multiple personalized profiles.
+- Current weather and forecasts.
+- Relevant weather alerts.
+- Gemini-powered weather explanations and recommendations.
+- A dedicated Bike Rider Mode.
+- Health and fitness weather information.
+- Travel planning and saved destinations.
+- Family and school commute information.
+- Agricultural and marine modules where suitable data is available.
+- An outdoor event planner.
+- Weather feedback.
+- Multiple working themes.
+- Persistent user preferences.
+- Clear handling of unavailable data and API failures.
+- Functional navigation and buttons.
+- Secure API integration.
+- A tested and maintainable codebase.
+
+### Success criteria
+
+The project will be considered successful when users can select their interests, receive a homepage tailored to their needs, view relevant weather information from connected data sources, and understand how the forecast may affect their daily activities.
+
+The interface must be attractive, but functionality, data reliability, personalization, and ease of use are more important than adding unnecessary visual effects.
+
+**Start by inspecting the existing project, then implement the application in a structured way. Preserve working features and report any external configuration needed for full functionality.**

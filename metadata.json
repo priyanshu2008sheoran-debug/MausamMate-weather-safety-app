@@ -1,0 +1,6 @@
+{
+  "name": "MausamMate",
+  "description": "Personalized AI weather assistant and Smart Travel Advisor with vehicle-specific recommendations, IMD-aligned weather insights, and route condition analysis.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
